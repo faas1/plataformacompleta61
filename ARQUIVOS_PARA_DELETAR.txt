@@ -1,0 +1,77 @@
+# ARQUIVOS PARA DELETAR - ExecutiveAI Pro
+# Data: October 15, 2025
+# Propósito: Consolidação e limpeza (18+ arquivos → 2 documentos consolidados)
+
+## ✅ DOCUMENTOS CONSOLIDADOS CRIADOS:
+# - GIT_HISTORY_CONSOLIDATED.md (todo histórico git preservado)
+# - SCRIPTS_CONSOLIDADOS.md (todos os scripts documentados)
+
+## 🗑️ COMANDOS PARA LIMPAR (execute no Shell):
+
+# 1. Remover backups git corrompidos (~68MB)
+rm -rf .git.backup.* .git.corrupted .git.restored
+
+# 2. Remover scripts duplicados de setup (manter apenas import-zero-creditos.sh)
+rm -f setup-import-zero-credits.sh
+rm -f setup-importacao-zero-creditos.sh
+
+# 3. Remover scripts MJS antigos (já documentados)
+rm -f check-dashboard-table.mjs
+rm -f migrate-supabase-creds.mjs
+rm -f reload-workspace-schema.mjs
+rm -f save-supabase-frontend.mjs
+rm -f sync-supabase-credentials.mjs
+rm -f test_table_structure.mjs
+
+# 4. Remover arquivos HTML desnecessários
+rm -f finalizar-setup.html
+
+# 5. Remover arquivos temporários do Vite
+rm -f vite.config.ts.timestamp-*.mjs
+
+# 6. Remover attached_assets (código duplicado - 14MB)
+rm -rf attached_assets/
+
+## 📊 RESUMO DA LIMPEZA:
+
+# ANTES:
+# - 11 diretórios .git (88MB)
+# - 18 scripts e utilitários espalhados
+# - 14MB em attached_assets duplicados
+# - Total: ~102MB de arquivos desnecessários
+
+# DEPOIS:
+# - 2 documentos consolidados (GIT_HISTORY + SCRIPTS)
+# - Scripts essenciais mantidos (7 arquivos)
+# - ~102MB de espaço liberado
+
+## ✅ ARQUIVOS MANTIDOS (essenciais):
+
+# Scripts de setup:
+# - import-zero-creditos.sh (setup principal)
+# - setup-replit-import.mjs (setup Supabase)
+# - validar-setup.sh (validação)
+# - start.sh (inicialização)
+
+# Documentação:
+# - SQL_COMPLETO_TABELAS.sql (backup SQL)
+# - SECRETS_TEMPLATE.env (template)
+# - index.html (entry point)
+# - Todos os .md (documentação consolidada)
+
+# Código fonte:
+# - src/ (frontend React)
+# - server/ (backend Express)
+# - shared/ (schemas)
+# - package.json, vite.config.ts, etc
+
+## 🚀 COMANDO ÚNICO PARA LIMPAR TUDO:
+
+# Copie e execute no Shell:
+rm -rf .git.backup.* .git.corrupted .git.restored && \
+rm -f setup-import-zero-credits.sh setup-importacao-zero-creditos.sh && \
+rm -f check-dashboard-table.mjs migrate-supabase-creds.mjs reload-workspace-schema.mjs && \
+rm -f save-supabase-frontend.mjs sync-supabase-credentials.mjs test_table_structure.mjs && \
+rm -f finalizar-setup.html vite.config.ts.timestamp-*.mjs && \
+rm -rf attached_assets/ && \
+echo "✅ Limpeza concluída! ~102MB liberados"
